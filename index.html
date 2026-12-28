@@ -274,6 +274,14 @@
       font-size: 11px;
     }
     .note-box strong { color: #d7e5f7; }
+    .note-box p { margin: 8px 0 0; }
+    .sha256-value {
+      display: block;
+      margin-top: 5px;
+      color: #b6d2f3;
+      font: 11px/1.6 Consolas, "Courier New", monospace;
+      overflow-wrap: anywhere;
+    }
     .footer { padding: 25px 0 34px; border-top: 1px solid var(--line); color: #75869e; font-size: 11px; }
     .footer-inner { display: flex; justify-content: space-between; gap: 18px; }
     .footer a { color: #9eb4d0; }
@@ -341,10 +349,10 @@
           <h1>더 나은 설정,<span>직접 확인하는 성능.</span></h1>
           <p>게임별 NVIDIA 설정을 검토하고, 프레임 기록과 시스템 상태를 한곳에서 확인하세요. 과장된 수치 대신 내 PC에서 측정한 결과를 기준으로 합니다.</p>
           <div class="hero-actions">
-            <a class="button button-primary" id="heroDownload" href="#download" aria-disabled="true">다운로드 준비 중 <span aria-hidden="true">↗</span></a>
+            <a class="button button-primary" id="heroDownload" href="https://github.com/minseonggwon283-boop/NEXUS-V4/releases/download/v4.0.0-beta.1/NEXUS.V4.Performance.exe" target="_blank" rel="noopener noreferrer">GitHub에서 다운로드 <span aria-hidden="true">↗</span></a>
             <a class="button button-secondary" href="#features">기능 살펴보기 <span aria-hidden="true">↓</span></a>
           </div>
-          <p class="hero-note"><strong>무료 배포</strong> · Windows용 데스크톱 앱 · 결과는 PC 환경에 따라 다를 수 있습니다.</p>
+          <p class="hero-note"><strong>v4.0.0-beta.1</strong> · 45.8 MB · Windows 전용 베타 프로그램</p>
         </div>
         <div class="preview-shell" aria-label="NEXUS V4 실제 화면 미리보기">
           <div class="preview-top">
@@ -429,11 +437,16 @@
           <div>
             <span class="eyebrow">NEXUS V4 PERFORMANCE EDITION</span>
             <h2>내 환경에서 직접 확인해 보세요.</h2>
-            <p>Windows 데스크톱 앱 · Google Drive에서 배포</p>
+            <p>Windows 전용 베타 프로그램 · v4.0.0-beta.1 · 45.8 MB</p>
           </div>
-          <a class="button button-primary" id="downloadButton" href="#download" aria-disabled="true">다운로드 링크 준비 중 <span aria-hidden="true">↗</span></a>
+          <a class="button button-primary" id="downloadButton" href="https://github.com/minseonggwon283-boop/NEXUS-V4/releases/download/v4.0.0-beta.1/NEXUS.V4.Performance.exe" target="_blank" rel="noopener noreferrer">GitHub에서 다운로드 <span aria-hidden="true">↗</span></a>
         </div>
-        <div class="note-box"><strong>안내:</strong> FPS 향상은 보장되지 않습니다. 하드웨어, 드라이버, 게임 장면 및 설정에 따라 결과가 달라집니다. 시스템 설정 변경 전 안내를 읽고, 문제가 있으면 저장된 백업으로 복구하세요.</div>
+        <div class="note-box">
+          <strong>베타 안내:</strong> Windows 전용 베타 프로그램입니다. FPS 향상은 보장되지 않으며 결과는 하드웨어, 드라이버, 게임 장면 및 설정에 따라 달라집니다. 설정 변경 전 안내를 읽고 문제가 있으면 백업에서 복구하세요.
+          <p><strong>SHA256 검증</strong></p>
+          <code class="sha256-value">148498a8ca3f48796e802d55cb140bdf2522fa4e49b5de1bcdad5e19045793e5</code>
+          <p>다운로드한 파일이 <code>NEXUS.V4.Performance.exe</code>인지 확인한 뒤, PowerShell에서 <code>Get-FileHash .\NEXUS.V4.Performance.exe -Algorithm SHA256</code>를 실행해 위 값과 비교하세요.</p>
+        </div>
       </div>
     </section>
   </main>
@@ -446,9 +459,9 @@
   </footer>
 
   <script>
-    // Replace these two values when publishing: the Google Drive URL and a real app screenshot path.
+    // Replace these two values when publishing a new release or screenshot.
     const SITE_CONFIG = {
-      downloadUrl: "https://drive.google.com/file/d/1TZglFa-wuzUQXdm3M6TOeEmc0P6KrEHP/view?usp=sharing",
+      downloadUrl: "https://github.com/minseonggwon283-boop/NEXUS-V4/releases/download/v4.0.0-beta.1/NEXUS.V4.Performance.exe",
       previewImage: "assets/nexus-v4-preview.png"
     };
 
@@ -473,9 +486,14 @@
         link.target = "_blank";
         link.rel = "noopener noreferrer";
         link.removeAttribute("aria-disabled");
-        link.innerHTML = 'Google Drive에서 다운로드 <span aria-hidden="true">↗</span>';
+        link.innerHTML = 'GitHub에서 다운로드 <span aria-hidden="true">↗</span>';
       } else {
-        link.title = "website/index.html의 SITE_CONFIG.downloadUrl에 Google Drive 링크를 입력하세요.";
+        link.removeAttribute("href");
+        link.removeAttribute("target");
+        link.removeAttribute("rel");
+        link.setAttribute("aria-disabled", "true");
+        link.textContent = "다운로드 링크 준비 중";
+        link.title = "website/index.html의 SITE_CONFIG.downloadUrl에 다운로드 링크를 입력하세요.";
       }
     }
     document.getElementById("year").textContent = new Date().getFullYear();
